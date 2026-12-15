@@ -27,3 +27,15 @@ def write_entry():
 
 if __name__ == "__main__":
     write_entry()
+
+# The gate allows at most 120 characters on a single line.
+GATE_LIMIT = 120
+
+
+def is_within_gate(text):
+    cleaned = text.strip()
+    if not 1 <= len(cleaned) <= GATE_LIMIT:
+        return False
+    if "\n" in cleaned or "\r" in cleaned:
+        return False
+    return True
